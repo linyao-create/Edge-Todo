@@ -450,7 +450,7 @@ public sealed class PanelWindow : Window
             CancelActiveDrag();
             ClearTextSelection();
             Keyboard.ClearFocus();
-            if (_previousForeground != IntPtr.Zero && _previousForeground != _hwnd)
+            if (Native.GetForegroundWindow() == _hwnd && _previousForeground != IntPtr.Zero && _previousForeground != _hwnd)
                 Native.SetForegroundWindow(_previousForeground);
             _previousForeground = IntPtr.Zero;
             _draftId = Guid.NewGuid();
