@@ -1195,6 +1195,8 @@ public sealed class PanelWindow : Window
                 return;
             ClearTextSelection();
             Keyboard.ClearFocus();
+            // 用户主动点击外部软件导致的失活，清空旧前台窗口记录，避免收起时把焦点抢回编辑前的旧软件（仅 Esc/移出收起保留恢复）
+            _previousForeground = IntPtr.Zero;
             _interaction.CollapseImmediately();
         }, DispatcherPriority.Background);
     }
